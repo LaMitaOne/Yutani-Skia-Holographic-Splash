@@ -1,4 +1,4 @@
-# Yutani-Skia-Holographic-Splash v0.2
+# Yutani-Skia-Holographic-Splash v1.0
 A universal, threaded, and high-performance startup intro component for Delphi VCL applications, powered by Skia4Delphi.     
     
 [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/LaMitaOne/Yutani-Skia-Holographic-Splash)    
@@ -9,11 +9,7 @@ https://github.com/user-attachments/assets/e99f414b-ce83-4349-b447-e27283b1f07e
 
 https://youtu.be/usEhsibX3bk     
     
-It renders a transparent, click-through overlay window and spawns a dynamic stream of particles that rain down from the top of the screen to seamlessly form a provided PNG logo and text. It features aggressive micro-hovering, holographic 
-
-
-
-flicker, and a final glowing pulse before fading out smoothly.     
+It renders a transparent, click-through overlay window and spawns a dynamic stream of particles that rain down from the top of the screen to seamlessly form a provided PNG logo and text. It features aggressive micro-hovering, holographic flicker, and a final glowing pulse before fading out smoothly.     
       
 Features      
     
