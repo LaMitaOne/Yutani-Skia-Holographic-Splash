@@ -1,7 +1,7 @@
 unit Yutani.SkiaIntro;
 
 {==============================================================================*
- *  Yutani Skia Intro v0.2 - Holographic Particle Stream Startup (Universal)
+ *  Yutani Skia Intro v1.0 - Holographic Particle Stream Startup (Universal)
  *------------------------------------------------------------------------------
  *  Author : Lara Miriam Tamy Reschke / LamitaOne
  *
@@ -406,6 +406,7 @@ procedure TYutaniSkiaIntro.RenderParticles(const ACanvas: ISkCanvas);
 var
   I: Integer;
   Paint, GlowPaint: ISkPaint;
+  BlurLow, BlurMid, BlurHigh: ISkImageFilter;
   PAlpha, LifeFactor: Single;
   BaseColor, GlowColor: TAlphaColor;
   BlurRadius, FinalAlpha, Size: Single;
@@ -419,6 +420,9 @@ begin
   GlowPaint := TSkPaint.Create;
   GlowPaint.AntiAlias := True;
   GlowPaint.Style := TSkPaintStyle.Fill;
+  BlurLow := TSkImageFilter.MakeBlur(3.5, 3.5);
+  BlurMid := TSkImageFilter.MakeBlur(6.5, 6.5);
+  BlurHigh := TSkImageFilter.MakeBlur(12.0, 12.0);
   BaseColor := $FF00BFFF; // Dark Sci-Fi Cyan
   GlowColor := $FF66FFFF; // Bright Cyan/White for the glow aura
   for I := 0 to FNextTargetIdx - 1 do
@@ -459,20 +463,24 @@ begin
       GlowPaint.Alpha := EnsureRange(Round(FinalAlpha * 0.9), 0, 255);
       Paint.Alpha := EnsureRange(Round(FinalAlpha), 0, 255);
     end;
-    { Draw the blurred glow aura first }
+    { Draw the blurred glow aura first using the cached filter bucket }
     if BlurRadius > 0.1 then
     begin
-      GlowPaint.ImageFilter := TSkImageFilter.MakeBlur(BlurRadius, BlurRadius);
+      if BlurRadius >= 9.0 then
+        GlowPaint.ImageFilter := BlurHigh
+      else if BlurRadius >= 5.0 then
+        GlowPaint.ImageFilter := BlurMid
+      else
+        GlowPaint.ImageFilter := BlurLow;
       ACanvas.DrawCircle(FParticles[I].Pos, Size * 1.5, GlowPaint);
     end;
     { Draw the solid bright core on top }
-    Paint.ImageFilter := nil;
     ACanvas.DrawCircle(FParticles[I].Pos, Size, Paint);
   end;
   { Reset filters to avoid affecting other drawings }
-  Paint.ImageFilter := nil;
   GlowPaint.ImageFilter := nil;
 end;
+
 
 procedure TYutaniSkiaIntro.Start;
 begin
